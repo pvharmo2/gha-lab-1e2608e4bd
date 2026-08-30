@@ -1,0 +1,22 @@
+name: process stale Issues and PR's
+on:
+  workflow_dispatch: {}
+
+permissions:
+  issues: write
+  pull-requests: write
+  actions: write
+
+jobs:
+  stale_issues:
+    timeout-minutes: 20
+    name: Close Stale Issues
+    runs-on: ubuntu-24.04
+
+    steps:
+      - name: Stale PR+Issues
+        uses: actions/stale@5bef64f19d7facfb25b37b414482c7164d639639 # v9.1.0
+        with:
+          days-before-stale: 45
+          exempt-issue-labels: pinned,3.0
+          exempt-pr-labels: pinned,3.0
